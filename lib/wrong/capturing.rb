@@ -1,3 +1,5 @@
+require 'stringio'
+
 module Wrong
   module Capturing
 
@@ -15,7 +17,7 @@ module Wrong
       # reassign the $ variable (which is used by well-behaved code e.g. puts)
       streams.each do |stream|
         original[stream] = (stream == :stdout ? $stdout : $stderr)
-        captured[stream] = StringIO.new
+        captured[stream] = ::StringIO.new
         reassign_stream(stream, captured)
       end
 

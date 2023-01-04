@@ -14,7 +14,7 @@ end
 
 def sys cmd
   puts "$ #{cmd}"
-  Bundler.with_clean_env do
+  Bundler.with_unbundled_env do
     system cmd
   end
 end
@@ -103,7 +103,7 @@ namespace :rvm do
         puts "== #{using}"
       else
         if options[:bundle_check]
-          Bundler.with_clean_env do
+          Bundler.with_unbundled_env do
             prefix = "#{rvm} #{version} exec"
             sys "#{prefix} bundle check"
             if $?.exitstatus != 0
@@ -114,7 +114,7 @@ namespace :rvm do
           end
         end
 
-        Bundler.with_clean_env do
+        Bundler.with_unbundled_env do
           sys "#{rvm} #{version} exec #{cmd}"
         end
       end
