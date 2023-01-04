@@ -22,7 +22,7 @@ describe "testing rspec-rails" do
       unless File.exist?(railsapp_dir)
         Dir.chdir(here) do
           clear_bundler_env
-          sys "sh ./railsapp-gen.sh"
+          sys "sh ./railsapp-gen.sh #{rspec_version}"
         end
       end
 

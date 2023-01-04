@@ -1,11 +1,13 @@
+#!/bin/sh
 
+rspec_version=${1-2}
 # create a new rails app and change directories into it
 rails new railsapp --skip-test-unit --skip-prototype
 cd railsapp
 
 # configure the rails app with the necessary libraries
 echo "group :development, :test do
- gem 'rspec-rails', '~> 2.0'
+ gem 'rspec-rails', '~> ${rspec_version}.0'
  gem 'wrong', :path => '../../..'
 end
 " >> Gemfile

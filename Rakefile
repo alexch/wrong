@@ -19,13 +19,16 @@ def sys cmd
   end
 end
 
+def run_test test_file, gemfile = "Gemfile"
+  puts "\n#{'-'*50}\n>> #{ENV['RUBY_VERSION']}\t#{gemfile}\t#{test_file} <<\n"
+  sys("BUNDLE_GEMFILE=#{gemfile} bundle exec ruby #{test_file}")
+end
+
 desc 'run all tests (in current ruby)'
 task :test do
   return_values = separate.collect do |test_file|
-    puts "\n>> Separately running #{test_file} under #{ENV['RUBY_VERSION']}..."
-    sys("ruby #{test_file}")
+    run_test test_file
   end
-
   return_values += [
     {"./test/adapters/minitest_test.rb" => "./Gemfile-minitest1"},
     {"./test/adapters/minitest_test.rb" => "./Gemfile-minitest5"},
@@ -33,8 +36,7 @@ task :test do
   ].collect do |pair|
     test_file = pair.keys.first
     gemfile = pair.values.first
-    puts "\n>> Separately running #{test_file} under #{gemfile} and #{ENV['RUBY_VERSION']}..."
-    sys("BUNDLE_GEMFILE=#{gemfile} bundle exec ruby #{test_file}")
+    run_test test_file, gemfile
   end
   all_passed = return_values.uniq == [true]
   at_exit { exit false } unless all_passed

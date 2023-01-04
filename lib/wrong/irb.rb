@@ -1,12 +1,14 @@
 if defined? IRB
   module IRB
     class Context
-      alias :original_evaluate :evaluate
-      attr_reader :all_lines
+      if defined?(evaluate)  # ???
+        alias :original_evaluate :evaluate
+        attr_reader :all_lines
 
-      def evaluate(line, line_no)
-        (@all_lines ||= "") <<line
-        original_evaluate line, line_no
+        def evaluate(line, line_no)
+          (@all_lines ||= "") <<line
+          original_evaluate line, line_no
+        end
       end
     end
   end
